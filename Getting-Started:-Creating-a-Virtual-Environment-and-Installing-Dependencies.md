@@ -36,3 +36,5 @@ Now in your terminal, you should see (name) before the regular prompt - for me, 
 `(astroenv)theodore@theodore-laptop:~$`
 
 You are now operating inside of your Virtual Environment!
+
+#Installing Dependencies

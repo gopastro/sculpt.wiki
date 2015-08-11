@@ -37,4 +37,43 @@ Now in your terminal, you should see (name) before the regular prompt - for me, 
 
 You are now operating inside of your Virtual Environment!
 
-#Installing Dependencies
+### Installing Dependencies
+
+Like many other packages, SCULPT has a number of dependencies - and many of those dependencies rely on each other. A requirements.txt should be included somewhere within the SCULPT package - it should look something like this:
+
+APLpy==1.0
+
+argparse==1.2.1
+
+astrolib.coords==0.39.5
+
+astropy==1.0.3
+
+And so on. Each of these is a Python module which SCULPT requires and the version which is currently supported. As SCULPT grows, these dependencies may change, grow, and shrinks, so it may be useful to do the following periodically.
+
+To install all relevant packages, open your Virtual Environment as described above and while inside of it, input the following:
+
+`$ pip install -r requirements.txt`
+
+Ideally, this should just work. However, as some of these modules rely on each other, if you encounter an error in installing a particular module (typically SciPy or MatPlotLib), you can try to manually install the packages that come after it that you suspect the module in question might need by doing this:
+
+`$ pip install numpy==1.9.2`
+
+This installs version 1.9.2 of NumPy on its own - many of the packages require NumPy, so this might be the solution to some of your errors. An alternative solution would be to move the modules that are large and have many dependencies (again SciPy and MatplotLib) to the bottom of the requirements.txt
+
+
+### Additional fixes
+
+In order for MatplotLib figures to work appropriately, users should switch their GUI backend to GTKagg. There are guides for this online, but generally should go as:
+
+1.) `$ apt-get install python-gtk2-dev`
+
+2.) `$ ln -sf /usr/lib/python2.7/dist-packages/{glib,gobject,gdk,cairo,gtk-2.0,pygtk.py,pygtk.pth} $VIRTUAL_ENV/lib/python2.7/site-packages`
+
+Additionally, SciPy or MatplotLib might complain about not having a Linear Algebra backend - this is probably a result of running in a fully independent virtual environment. In order to install a single needed backend, you might do:
+
+`$ apt-get install liblapack-dev`
+
+Other packages that you might need should be installed in a similar way. (gfortran for instance should be installed as a fortran compiler for NumPy.)
+
+With all of this, you now have your environment set up to use SCULPT! (See [future page] on how to get the most up-to-date version.)

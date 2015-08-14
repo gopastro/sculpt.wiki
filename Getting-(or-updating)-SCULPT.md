@@ -17,8 +17,9 @@ However, to update SCULPT later, users should instead input:
 If you want to edit your source code within sculpt, test it within your virtual environment before committing:
 
 Within your sculpt top level source directory (same directory that has setup.py):
-$ tar --exclude .git -cvO .|gzip > /pathto/sculpt.tar.gz
+
+`$ tar --exclude .git -cvO .|gzip > /pathto/sculpt.tar.gz`
 
 and then within your activated virtual environment:
 
-$(astroenv) pip install /pathto/sculpt.tar.gz --upgrade
+`$(astroenv) pip install /pathto/sculpt.tar.gz --upgrade`
